@@ -1,0 +1,243 @@
+/* style.css — Premium Portfolio — Glass White
+   Generated for the provided HTML structure.
+   Design goals: light theme, strong glassmorphism, premium depth, responsive grid layout,
+   smooth animations, accessible focus states.
+
+   Notes:
+   - Mobile-first. Breakpoints: 641px (tablet), 1025px (desktop).
+   - Uses CSS variables defined under .theme-light root.
+   - Hamburger animation driven by [aria-expanded="true"] selector on #hamburger.
+*/
+
+/* -------------------------
+   Theme variables (light)
+   -------------------------*/
+.theme-light{
+  --bg-1: #FFFFFF;
+  --bg-2: #FBFBFB;
+  --text: #222222;
+  --muted: #6B6B6B;
+  --silver: #E8E8E8;
+  --accent: #007BFF;
+  --wa-green: #25D366; /* WhatsApp green */
+
+
+  /* Glass tokens */
+  --glass-bg: rgba(255,255,255,0.15); /* translucent white */
+  --glass-border: rgba(255,255,255,0.45);
+  --glass-blur: 12px;
+  --glass-shadow-1: 0 10px 30px rgba(0,0,0,0.08);
+  --glass-shadow-2: 0 4px 10px rgba(0,0,0,0.04);
+
+  /* Spacing and typography */
+  --container-max: 1100px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 20px;
+  --space-lg: 32px;
+  --space-xxl: 64px;
+
+  --font-sans: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  --font-head: 'Inter', var(--font-sans);
+
+  --trans: 0.3s ease-in-out;
+  --trans-fast: 0.18s ease;
+}
+
+/* -------------------------
+   Global resets & helpers
+   -------------------------*/
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:var(--font-sans);color:var(--text);background:linear-gradient(180deg,var(--bg-1),var(--bg-2));-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.container{max-width:var(--container-max);margin:0 auto;padding:20px}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+:focus{outline:none}
+:focus-visible{outline:3px solid rgba(0,123,255,0.18);outline-offset:3px}
+
+/* Utility classes */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.visually-hidden{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+
+/* -------------------------
+   Glassmorphism & cards
+   -------------------------*/
+.glass-card{
+  background:var(--glass-bg);
+  border-radius:var(--radius-md);
+  border:1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow-1), var(--glass-shadow-2), 0 0 0 1px rgba(0,0,0,0.03);
+  padding:18px;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  transition:transform var(--trans),box-shadow var(--trans),background-color var(--trans),opacity var(--trans);
+  will-change:transform,box-shadow;
+}
+
+/* Hover lift for glass cards */
+.glass-card:hover,
+.glass-card:focus-within{
+  transform:translateY(-6px);
+  box-shadow: 0 18px 44px rgba(0,0,0,0.12), 0 6px 18px rgba(0,0,0,0.06);
+  background:rgba(255,255,255,0.2);
+}
+
+/* Fallback when backdrop-filter unsupported; add class .no-backdrop on body via JS if detected */
+.no-backdrop .glass-card{background:linear-gradient(180deg, rgba(255,255,255,0.92), rgba(255,255,255,0.88));border:1px solid var(--silver)}
+
+/* -------------------------
+   Navbar (sticky glass)
+   -------------------------*/
+.nav-glass{position:sticky;top:14px;margin:14px;background:var(--glass-bg);backdrop-filter:blur(var(--glass-blur));-webkit-backdrop-filter:blur(var(--glass-blur));border-radius:14px;padding:10px;z-index:80;border:1px solid var(--glass-border);box-shadow: 0 12px 30px rgba(0,0,0,0.07)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-family:var(--font-head);font-weight:700;font-size:18px;color:var(--text)}
+
+.nav-links ul{display:flex;gap:8px;list-style:none;margin:0;padding:0}
+.nav-links a{padding:8px 10px;border-radius:10px;display:inline-block;color:var(--text);transition:transform var(--trans-fast),color var(--trans)}
+.nav-links a:hover{transform:translateY(-2px)}
+
+/* Active link indicator (underline grow) */
+.nav-links a.active{position:relative}
+.nav-links a.active::after{content:'';position:absolute;left:50%;transform:translateX(-50%);bottom:-8px;width:0;height:3px;border-radius:999px;background:var(--accent);transition:width var(--trans-fast)}
+.nav-links a.active:hover::after,.nav-links a[aria-current="true"]::after{width:40px}
+
+/* -------------------------
+   Hamburger animation
+   -------------------------*/
+.hamburger{display:inline-grid;place-items:center;border:0;background:transparent;padding:8px;margin-left:8px;cursor:pointer}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px;position:relative;transition:transform var(--trans),opacity var(--trans),top var(--trans)}
+.hamburger span::before,.hamburger span::after{content:"";position:absolute;left:0;width:22px;height:2px;background:var(--text);border-radius:2px;transition:transform var(--trans),top var(--trans),opacity var(--trans)}
+.hamburger span::before{top:-7px}
+.hamburger span::after{top:7px}
+
+/* When expanded, morph to X */
+#hamburger[aria-expanded="true"] span{background:transparent}
+#hamburger[aria-expanded="true"] span::before{transform:rotate(45deg);top:0}
+#hamburger[aria-expanded="true"] span::after{transform:rotate(-45deg);top:0}
+
+/* -------------------------
+   Mobile menu animation
+   -------------------------*/
+.mobile-menu{display:none;opacity:0;transform:translateY(-8px);transition:opacity var(--trans),transform var(--trans)}
+.mobile-menu.open{display:block;opacity:1;transform:translateY(0)}
+.mobile-menu ul{list-style:none;margin:10px 0;padding:10px;display:flex;flex-direction:column;gap:8px}
+.mobile-menu a{padding:10px;border-radius:8px}
+
+/* -------------------------
+   Hero section
+   -------------------------*/
+.grid-hero{display:grid;grid-template-columns:1fr;gap:18px;align-items:center;padding-top:28px;padding-bottom:28px}
+.hero-title{font-family:var(--font-head);font-weight:800;font-size:32px;line-height:1.02;margin:0}
+.hero-title .name{color:var(--accent)}
+.hero-sub{margin-top:12px;margin-bottom:18px;color:var(--muted);max-width:60ch}
+.hero-ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:16px;margin-top:18px}
+.stat-number{font-weight:700;font-size:18px}
+.stat-label{font-size:13px;color:var(--muted)}
+.hero-card{justify-self:center}
+.avatar{border-radius:9999px;border:2px solid rgba(255,255,255,0.6);width:180px;height:180px;object-fit:cover}
+
+/* -------------------------
+   Buttons (primary, cta, outline, ghost)
+   -------------------------*/
+.btn{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;border:1px solid transparent;font-weight:700;cursor:pointer;transition:transform var(--trans-fast),box-shadow var(--trans),background-color var(--trans),color var(--trans)}
+.btn:active{transform:translateY(1px)}
+
+/* Primary */
+.btn-primary{background:var(--accent);color:white;box-shadow:0 8px 24px rgba(0,123,255,0.12)}
+.btn-primary:hover{background:color-mix(in srgb, var(--accent) 85%, black 15%);box-shadow:0 14px 36px rgba(0,123,255,0.12)}
+
+/* CTA (WhatsApp) */
+.btn-cta{background:var(--wa-green);color:#fff;border-color:transparent;box-shadow:0 10px 30px rgba(37,211,102,0.12)}
+.btn-cta:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(37,211,102,0.16)}
+
+/* Outline */
+.btn-outline{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+.btn-outline:hover{background:var(--accent);color:#fff}
+
+/* Ghost */
+.btn-ghost{background:transparent;color:var(--text);border:1px solid transparent}
+.btn-ghost::after{content:'';display:block;width:0;height:2px;background:var(--accent);transition:width var(--trans);margin-top:6px}
+.btn-ghost:hover::after{width:100%}
+
+/* Button sizes */
+.btn-sm{padding:8px 10px}
+.btn-lg{padding:14px 18px}
+
+/* -------------------------
+   Projects / cards layout
+   -------------------------*/
+.projects-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.project-card{display:flex;flex-direction:column;gap:10px}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.badge{background:transparent;border:1px solid var(--silver);padding:6px 8px;border-radius:999px;font-size:13px}
+
+/* -------------------------
+   Skills grid
+   -------------------------*/
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.skill-card{display:flex;flex-direction:column;gap:8px}
+.skill-meta{font-size:13px;color:var(--muted)}
+
+/* -------------------------
+   Testimonials
+   -------------------------*/
+.testimonials-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.testimonials-grid blockquote{margin:0}
+
+/* -------------------------
+   Contact form
+   -------------------------*/
+.contact-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.contact-form{display:flex;flex-direction:column;gap:12px}
+.contact-form label{font-size:14px}
+.contact-form input,.contact-form textarea{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:var(--text);transition:box-shadow var(--trans),border-color var(--trans);min-width:0}
+.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 6px 18px rgba(0,123,255,0.08);background:rgba(255,255,255,0.06)}
+.honeypot{position:absolute;left:-9999px}
+#form-status{min-height:20px;color:var(--muted)}
+
+/* -------------------------
+   Floating WhatsApp CTA
+   -------------------------*/
+.floating-whatsapp{position:fixed;right:20px;bottom:20px;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,var(--wa-green),#0fae4b);color:#fff;box-shadow:0 12px 36px rgba(37,211,102,0.16);z-index:100;transition:transform var(--trans),box-shadow var(--trans)}
+.floating-whatsapp:hover{transform:translateY(-6px);box-shadow:0 22px 56px rgba(37,211,102,0.2)}
+/* subtle pulse on hover for emphasis */
+.floating-whatsapp:hover::after{content:'';position:absolute;width:120%;height:120%;border-radius:50%;box-shadow:0 0 30px rgba(37,211,102,0.12);opacity:0.6}
+
+/* -------------------------
+   Footer
+   -------------------------*/
+.footer{margin-top:var(--space-xl);padding:18px}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.socials a{margin-left:12px;color:var(--muted)}
+
+/* -------------------------
+   Responsive breakpoints
+   -------------------------*/
+@media(min-width:641px){
+  .grid-hero{grid-template-columns:1fr 340px;gap:24px;padding-top:36px;padding-bottom:36px}
+  .skills-grid{grid-template-columns:repeat(3,1fr)}
+  .projects-grid{grid-template-columns:repeat(2,1fr)}
+  .contact-grid{grid-template-columns:1fr 420px}
+}
+
+@media(min-width:1025px){
+  .hero-title{font-size:48px}
+  .projects-grid{grid-template-columns:repeat(3,1fr)}
+  .testimonials-grid{grid-template-columns:repeat(2,1fr)}
+  .container{padding:48px}
+}
+
+/* -------------------------
+   Motion reduction
+   -------------------------*/
+@media (prefers-reduced-motion: reduce){
+  *{transition:none!important;animation:none!important}
+}
+
+/* -------------------------
+   End of stylesheet
+   -------------------------*/
