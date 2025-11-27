@@ -1,0 +1,134 @@
+<!-- index.html
+Filename: index.html
+Instructions:
+- Save this file alongside styles.css and script.js (the assistant will provide those).
+- This is a small, single-user Tools section for a personal site.
+- On first load it creates:
+  - a password (stored as btoa of the password) with default "admin123"
+  - sample tools data stored in localStorage under 'tools_data'
+- The password gate shows on load. Enter password to see the Tools UI.
+- Change password button inside Tools UI lets you update password (requires current + new).
+- Tools are stored in localStorage as an array of objects: {id, name, url, type, visible}
+- The page includes: filter/search, show/hide toggle per tool, add-tool form, and Create File generator.
+- The password is "hashed" using btoa() for demo only (NOT secure for production).
+-->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tools — Personal Tools Section</title>
+  <link rel="stylesheet" href="tool.css">
+  <!-- Simple meta instructions for maintainers -->
+  <meta name="description" content="Password-gated personal Tools section. No backend; stores data in localStorage." />
+</head>
+<body>
+  <!-- Password Gate Modal -->
+  <div id="pw-gate" class="overlay" aria-hidden="false">
+    <div class="card">
+      <h2>Enter Password</h2>
+      <p class="muted">This Tools section is private.</p>
+      <input id="pw-input" type="password" placeholder="Password" autocomplete="current-password" />
+      <div class="row">
+        <button id="pw-submit" class="btn">Unlock</button>
+        <button id="pw-reset-local" class="btn ghost" title="Reset to default (admin123)">Reset to default</button>
+      </div>
+      <p id="pw-message" class="muted small"></p>
+      
+    </div>
+  </div>
+
+  <!-- Main Tools UI (hidden until unlocked) -->
+  <main id="tools-ui" class="container hidden" aria-hidden="true">
+    <header class="header">
+      <h1>My Tools</h1>
+      <div class="header-actions">
+        <input id="search-box" type="search" placeholder="Search tools by name or type" aria-label="Search tools" />
+        <button id="btn-logout" class="btn ghost" title="Lock Tools">Lock</button>
+      </div>
+    </header>
+
+    <section class="grid">
+      <!-- Tools list -->
+      <section class="card" id="tools-list-section" aria-labelledby="tools-heading">
+        <div class="card-header">
+          <h2 id="tools-heading">Tools</h2>
+          <button id="btn-show-only-visible" class="btn small ghost" title="Toggle to show only visible tools">Only visible</button>
+        </div>
+
+        <div id="tools-table-container">
+          <!-- Tools table will be injected here by script.js -->
+          <table id="tools-table" class="tools-table" aria-describedby="tools-heading">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Link</th>
+                <th>Visible</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tools-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Add Tool & Change Password & Create File -->
+      <aside class="card" id="side-panel">
+        <!-- Change Password -->
+        <div class="subcard">
+          <h3>Change Password</h3>
+          <form id="change-pw-form" autocomplete="off">
+            <input id="current-pw" type="password" placeholder="Current password" required />
+            <input id="new-pw" type="password" placeholder="New password" required />
+            <div class="row">
+              <button class="btn" type="submit">Change password</button>
+            </div>
+            <p id="change-pw-msg" class="muted small"></p>
+          </form>
+        </div>
+
+        <!-- Add Tool Form -->
+        <div class="subcard">
+          <h3>Add Tool</h3>
+          <form id="add-tool-form" autocomplete="off">
+            <input id="tool-name" type="text" placeholder="Tool name" required />
+            <input id="tool-url" type="url" placeholder="https://example.com/tool" required />
+            <input id="tool-type" type="text" placeholder="Type (e.g. web, script)" required />
+            <div class="row">
+              <button class="btn" type="submit">Add tool</button>
+              <button id="btn-clear-tools" class="btn ghost" type="button" title="Clear all tools (local only)">Clear all</button>
+            </div>
+            <p id="add-tool-msg" class="muted small"></p>
+          </form>
+        </div>
+
+        <!-- Create File Generator -->
+        <div class="subcard">
+          <h3>Create file</h3>
+          <form id="create-file-form" autocomplete="off">
+            <label for="file-type">File type</label>
+            <select id="file-type" required>
+              <option value="html">&lt;html&gt;</option>
+              <option value="css">.css</option>
+              <option value="js">.js</option>
+            </select>
+
+            <input id="file-name" type="text" placeholder="filename (without extension)" required />
+            <div class="row">
+              <button class="btn" type="submit">Generate & download</button>
+            </div>
+            <p class="muted small">Generates a minimal template for the chosen file type. Files are downloaded one-by-one.</p>
+          </form>
+        </div>
+      </aside>
+    </section>
+
+    <footer class="footer muted">
+      <small>Tools UI — local-only demo. Password hashed with base64 (btoa) for demo — not secure for production.</small>
+    </footer>
+  </main>
+
+  <script src="tools.js" defer></script>
+</body>
+</html>

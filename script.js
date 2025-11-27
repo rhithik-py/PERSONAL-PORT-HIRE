@@ -31,7 +31,8 @@
     PROJECTS_SAMPLE: [
       { id: 'p1', title: 'Booking Dashboard', excerpt: 'Reduced load time by 35%.', tech: ['React','Tailwind'], liveUrl:'#', repoUrl:'#', featured:true },
       { id: 'p2', title: 'E-commerce Landing', excerpt: 'High-converting landing page.', tech: ['HTML','CSS','JS'], liveUrl:'#', repoUrl:'#' },
-      { id: 'p3', title: 'Design System', excerpt: 'Reusable component library.', tech: ['React','Storybook'], liveUrl:'#', repoUrl:'#' }
+      { id: 'p3', title: 'Design System', excerpt: 'Reusable component library.', tech: ['React','Storybook'], liveUrl:'#', repoUrl:'#' },
+      { id: 'p4', title: 'Grably', excerpt: 'Affiliate dealer.', tech: ['Instagram','Facebook'], liveUrl:'https://www.instagram.com/grably_com/',  featured:true }
     ]
   };
 
